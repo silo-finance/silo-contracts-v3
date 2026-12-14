@@ -18,6 +18,7 @@ library AddrKey {
     string constant public EXCHANGE_AGGREGATOR_ENSO = "EXCHANGE_AGGREGATOR_ENSO";
     string constant public EXCHANGE_AGGREGATOR_ODOS = "EXCHANGE_AGGREGATOR_ODOS";
     string constant public EXCHANGE_AGGREGATOR_LI_FI = "EXCHANGE_AGGREGATOR_LI_FI";
+    string constant public EXCHANGE_AGGREGATOR_LCX = "EXCHANGE_AGGREGATOR_LCX";
     string constant public GROWTH_MULTISIG = "GROWTH_MULTISIG";
     string constant public L2_MULTISIG = "L2_MULTISIG";
     string constant public LINK = "LINK";

@@ -85,6 +85,7 @@ contract LiquidationHelperDeploy is CommonDeploy {
         if (_isRequestedAggregator(AGGREGATOR_1INCH)) return AddrLib.getAddress(AddrKey.EXCHANGE_AGGREGATOR_1INCH);
         if (_isRequestedAggregator(AGGREGATOR_ODOS)) return AddrLib.getAddress(AddrKey.EXCHANGE_AGGREGATOR_ODOS);
         if (_isRequestedAggregator(AGGREGATOR_ENSO)) return AddrLib.getAddress(AddrKey.EXCHANGE_AGGREGATOR_ENSO);
+        if (_isRequestedAggregator(AGGREGATOR_LCX)) return AddrLib.getAddress(AddrKey.EXCHANGE_AGGREGATOR_LCX);
         if (_isRequestedAggregator(AGGREGATOR_0X)) return AddrLib.getAddress(AddrKey.EXCHANGE_AGGREGATOR_0X);
         if (_isRequestedAggregator(AGGREGATOR_LI_FI)) return AddrLib.getAddress(AddrKey.EXCHANGE_AGGREGATOR_LI_FI);
 
@@ -101,6 +102,7 @@ contract LiquidationHelperDeploy is CommonDeploy {
         if (_isRequestedAggregator(AGGREGATOR_1INCH)) return string.concat(mainPart, AGGREGATOR_1INCH);
         if (_isRequestedAggregator(AGGREGATOR_ODOS)) return string.concat(mainPart, AGGREGATOR_ODOS);
         if (_isRequestedAggregator(AGGREGATOR_ENSO)) return string.concat(mainPart, AGGREGATOR_ENSO);
+        if (_isRequestedAggregator(AGGREGATOR_LCX)) return string.concat(mainPart, AGGREGATOR_LCX);
         if (_isRequestedAggregator(AGGREGATOR_0X)) return string.concat(mainPart, AGGREGATOR_0X);
         if (_isRequestedAggregator(AGGREGATOR_LI_FI)) return string.concat(mainPart, AGGREGATOR_LI_FI);
 

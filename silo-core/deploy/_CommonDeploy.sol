@@ -16,6 +16,7 @@ contract CommonDeploy is Deployer {
     string constant AGGREGATOR_1INCH = "1INCH";
     string constant AGGREGATOR_ODOS = "ODOS";
     string constant AGGREGATOR_ENSO = "ENSO";
+    string constant AGGREGATOR_LCX = "LCX";
     string constant AGGREGATOR_0X = "0x";
     string constant AGGREGATOR_LI_FI = "LI_FI";
 

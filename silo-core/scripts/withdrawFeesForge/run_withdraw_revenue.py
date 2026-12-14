@@ -108,6 +108,7 @@ def run_forge(
     rpc_url: str,
     broadcast: bool,
     cwd: Path,
+    chain: str,
 ) -> tuple[int, deque[str]]:
     env = os.environ.copy()
     env["FOUNDRY_PROFILE"] = "core"
@@ -137,10 +138,12 @@ def run_forge(
 
     tail: deque[str] = deque(maxlen=TAIL_LINES)
     assert proc.stdout is not None
+    prefix = f"[{chain}] "
     for line in proc.stdout:
-        sys.stdout.write(line)
+        prefixed = prefix + line
+        sys.stdout.write(prefixed)
         sys.stdout.flush()
-        tail.append(line.rstrip("\n"))
+        tail.append(prefixed.rstrip("\n"))
 
     return proc.wait(), tail
 
@@ -206,7 +209,7 @@ def main() -> int:
         print(f"Starting forge script ({mode})...")
         print()
 
-        returncode, tail = run_forge(entry, rpc_url, args.broadcast, root)
+        returncode, tail = run_forge(entry, rpc_url, args.broadcast, root, chain)
 
         print()
         if returncode != 0:

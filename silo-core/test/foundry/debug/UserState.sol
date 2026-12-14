@@ -55,6 +55,7 @@ abstract contract UserState is Test {
         console2.log("collateral asset: ", collateralSymbol, collateralCfg.token);
         console2.log("      debt silo: ", debtCfg.silo);
         console2.log("      debt asset: ", debtSymbol, debtCfg.token);
+        console2.log("      debt oracle: ", debtCfg.solvencyOracle);
         console2.log("collateral Liquidation Threshold: ", collateralCfg.lt);
         console2.log("      debt Liquidation Threshold: ", debtCfg.lt);
         emit log_named_decimal_uint(
@@ -79,8 +80,15 @@ abstract contract UserState is Test {
             ISiloOracle(collateralCfg.solvencyOracle).quote(collateralToLiquidate, collateralCfg.token),
             18
         );
+
+        uint256 debtValue = debtToRepay;
+        
+        if (debtCfg.solvencyOracle != address(0)) {
+            debtValue = ISiloOracle(debtCfg.solvencyOracle).quote(debtToRepay, debtCfg.token);
+        }
+
         emit log_named_decimal_uint(
-            "      debt value: ", ISiloOracle(debtCfg.solvencyOracle).quote(debtToRepay, debtCfg.token), 18
+            "      debt value: ", debtValue, debtDecimals
         );
     }
 

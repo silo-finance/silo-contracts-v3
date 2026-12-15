@@ -31,6 +31,10 @@ contract OracleNormalizationTest is Test {
         _calculateNormalizationData_divider(0, 36);
         _calculateNormalizationData_divider(18, 36);
         _calculateNormalizationData_divider(17, 36);
+        _calculateNormalizationData_divider(19, 18);
+        _calculateNormalizationData_divider(37, 0);
+        _calculateNormalizationData_divider(0, 54);
+        _calculateNormalizationData_divider(54, 0);
     }
     
     function _calculateNormalizationData_multiplier(uint8 baseDecimals, uint8 priceDecimals) internal pure {
@@ -58,10 +62,10 @@ contract OracleNormalizationTest is Test {
     */
     function test_calculateNormalizationData_NormalizationScaleTooLarge() public {
         vm.expectRevert(OracleNormalization.NormalizationScaleTooLarge.selector);
-        OracleNormalization.calculateNormalizationData(19, 18);
-        
+        OracleNormalization.calculateNormalizationData({_baseDecimals: 19, _priceDecimals: 36});
+
         vm.expectRevert(OracleNormalization.NormalizationScaleTooLarge.selector);
-        OracleNormalization.calculateNormalizationData(37, 0);
+        OracleNormalization.calculateNormalizationData({_baseDecimals: 55, _priceDecimals: 0});
 
         vm.expectRevert(OracleNormalization.NormalizationScaleTooLarge.selector);
         OracleNormalization.calculateNormalizationData({_baseDecimals: 18, _priceDecimals: 37});

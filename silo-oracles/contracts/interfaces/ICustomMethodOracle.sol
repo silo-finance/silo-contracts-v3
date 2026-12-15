@@ -7,7 +7,9 @@ import {IERC20Metadata} from "openzeppelin5/token/ERC20/extensions/IERC20Metadat
 interface ICustomMethodOracle {
     /// @dev `target`: every price read is `address(target).staticcall(callSelector)`
     /// with only the method selector (no calldata tail).
-    /// `priceDecimals`: decimals of value returned by target method.
+    /// `priceDecimals`: decimals of the uint256 returned by the target method. Maximum is 36.
+    /// At `priceDecimals == 36` the maximum quotable value is `type(uint128).max / 1e36` ≈ 340.
+    /// A larger raw price makes `quote` revert `InvalidReturnData`.
     struct DeploymentConfig {
         IERC20Metadata baseToken;
         IERC20Metadata quoteToken;
@@ -32,6 +34,8 @@ interface ICustomMethodOracle {
     error TokensAreTheSame();
     error EmptyCallSelector();
     error BaseTokenDecimalsAbove18();
+    /// @dev `priceDecimals` is above 36. At 36 the maximum quotable value is ≈ 340.
+    error PriceDecimalsAbove36();
     error AssetNotSupported();
     error BaseAmountOverflow();
     error ZeroQuote();

@@ -29,6 +29,8 @@ contract OracleNormalizationTest is Test {
         _calculateNormalizationData_divider(0, 19);
         _calculateNormalizationData_divider(36, 0);
         _calculateNormalizationData_divider(0, 36);
+        _calculateNormalizationData_divider(18, 36);
+        _calculateNormalizationData_divider(17, 36);
     }
     
     function _calculateNormalizationData_multiplier(uint8 baseDecimals, uint8 priceDecimals) internal pure {
@@ -45,7 +47,7 @@ contract OracleNormalizationTest is Test {
 
     function test_calculateNormalizationData_fuzz(uint8 _baseDecimals, uint8 _priceDecimals) public pure {
         vm.assume(_baseDecimals <= 18);
-        vm.assume(_priceDecimals <= 18);
+        vm.assume(_priceDecimals <= 36);
 
         (uint256 d, uint256 m) = OracleNormalization.calculateNormalizationData({_baseDecimals: _baseDecimals, _priceDecimals: _priceDecimals});
         assertEq(_baseDecimals + _priceDecimals + _encodeDecimals(m) - _encodeDecimals(d), 18, "end result must be 18");
@@ -60,6 +62,9 @@ contract OracleNormalizationTest is Test {
         
         vm.expectRevert(OracleNormalization.NormalizationScaleTooLarge.selector);
         OracleNormalization.calculateNormalizationData(37, 0);
+
+        vm.expectRevert(OracleNormalization.NormalizationScaleTooLarge.selector);
+        OracleNormalization.calculateNormalizationData({_baseDecimals: 18, _priceDecimals: 37});
     }
 
     function _encodeDecimals(uint256 _a) internal pure returns (uint8 _decimals) {

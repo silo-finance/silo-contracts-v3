@@ -79,6 +79,9 @@ contract SupraSValueOracleFactory is Create2Factory, ISupraSValueOracleFactory {
         uint8 baseDecimals = _baseTokenDecimals(_config);
         (priceDecimals, supraFeed) = _readSupraDecimalsAndFeed(_config);
 
+        // Feed decimals up to 36 are accepted when the base token has <= 18 decimals.
+        // At `priceDecimals == 36` the maximum quotable value is `type(uint128).max / 1e36` ≈ 340.
+        // A larger raw price makes `quote` revert `InvalidPairId`.
         (normalizationDivider, normalizationMultiplier) = OracleNormalization.calculateNormalizationData({
             _baseDecimals: baseDecimals, _priceDecimals: priceDecimals
         });

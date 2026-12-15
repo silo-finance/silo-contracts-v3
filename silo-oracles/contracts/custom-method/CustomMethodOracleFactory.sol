@@ -69,6 +69,10 @@ contract CustomMethodOracleFactory is Create2Factory, ICustomMethodOracleFactory
 
         require(_config.callSelector != bytes4(0), ICustomMethodOracle.EmptyCallSelector());
 
+        // `priceDecimals == 36` is accepted. The maximum quotable value is then
+        // `type(uint128).max / 1e36` ≈ 340. A larger raw price makes `quote` revert `InvalidReturnData`.
+        require(_config.priceDecimals <= 36, ICustomMethodOracle.PriceDecimalsAbove36());
+
         (normalizationDivider, normalizationMultiplier) = OracleNormalization.calculateNormalizationData({
             _baseDecimals: _baseTokenDecimals(_config),
             _priceDecimals: _config.priceDecimals

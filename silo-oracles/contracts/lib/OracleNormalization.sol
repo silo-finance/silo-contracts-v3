@@ -31,13 +31,19 @@ pragma solidity ^0.8.20;
 /// That said, choosing rounding policy is arbitrary decision and our decision is to use default rounding down.
 library OracleNormalization {
     error Overflow();
-    /// @dev Reverted when `baseDecimals + priceDecimals` is too large, supported range is 0-36.
+    /// @dev Reverted when the decimal scale is outside the supported range.
+    /// Legacy range is `baseDecimals + priceDecimals <= 36`, which keeps `(36, 0)` and `(0, 36)`.
+    /// Also accepted: base decimals <= 18 and price decimals <= 36 (`18 + 36`).
+    /// At `priceDecimals == 36` the raw price must still fit in `uint128`, so the maximum quotable
+    /// value is `type(uint128).max / 1e36` ≈ 340. Above that, `quote` reverts.
     error NormalizationScaleTooLarge();
 
     /// @notice Derives `normalizePrice` divider/multiplier from base-token decimals and raw price decimals 
     /// so the quote uses 18 decimals.
-    /// @param _baseDecimals ERC20 decimals of the base token (≤ 18 enforced by caller).
-    /// @param _priceDecimals decimals of the uint256 returned by the external price method.
+    /// @param _baseDecimals ERC20 decimals of the base token. Callers that price a token cap this at 18.
+    /// Pairs with `_baseDecimals > 18` stay valid only while `baseDecimals + priceDecimals <= 36`.
+    /// @param _priceDecimals decimals of the uint256 returned by the external price method. Maximum is 36
+    /// when `_baseDecimals <= 18`. At 36 the maximum quotable value is ≈ 340 (`uint128.max / 1e36`).
     /// @return normalizationDivider used when `_normalizationMultiplier == 0` (divide path).
     /// @return normalizationMultiplier used when non-zero (multiply path); both are never non-zero at once.
     function calculateNormalizationData(uint8 _baseDecimals, uint8 _priceDecimals)
@@ -46,7 +52,14 @@ library OracleNormalization {
         returns (uint256 normalizationDivider, uint256 normalizationMultiplier)
     {
         uint256 sum = uint256(_baseDecimals) + uint256(_priceDecimals);
-        require(sum <= 36, NormalizationScaleTooLarge());
+        // Legacy pairs with `sum <= 36` stay valid, including `(36, 0)` and `(0, 36)`.
+        // `18 + 36` is the extra range. Its divider is `10 ** 36`, which fits in uint256
+        // (`10 ** 77` is the largest power of ten that does).
+        // `normalizePrice` multiplies two uint128 values. `(2^128 - 1)^2 < 2^256`, so that
+        // product cannot overflow. A larger divider only shrinks the quotient.
+        bool legacyScale = sum <= 36;
+        bool extendedScale = _baseDecimals <= 18 && _priceDecimals <= 36;
+        require(legacyScale || extendedScale, NormalizationScaleTooLarge());
 
         if (sum > 18) {
             normalizationDivider = 10 ** (sum - 18);

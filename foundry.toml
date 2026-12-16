@@ -125,6 +125,8 @@ tab_width = 4
 bracket_spacing = false
 # Style of uint/int256 types
 int_types = "long"
+# If function parameters are multiline then always put the function attributes on separate lines
+multiline_func_header = "all"
 # Style of quotation marks
 quote_style = "double"
 # Style of underscores in number literals
@@ -242,9 +244,15 @@ okx = { key = "${ETHERSCAN_API_KEY_OKX}", chain = 196, url = "${VERIFIER_URL_OKX
 sonic = { key = "${VERIFIER_API_KEY_SONIC}", chain = 146, url = "${VERIFIER_URL_SONIC}" }
 ink = { key = "", chain = 57073, url = "https://explorer.inkonchain.com/api/", verifier = "blockscout" }
 injective = { key = "", chain = 1776, url = "https://blockscout-api.injective.network/api", verifier = "blockscout" }
-# On deployment, we need to disable the below line, and on verification, enable it.
-xdc = { key = "${ETHERSCAN_API_KEY}", chain = 50, url = "${VERIFIER_URL_XDC}", verifier = "custom" }
-mantle = { key = "${ETHERSCAN_API_KEY}", chain = 5000, url = "${VERIFIER_URL_MANTLE}" }
+# XDCScan is Etherscan API v2 (chainid=50). This Foundry build has no built-in
+# Etherscan URL for chain 50, so `--verifier etherscan` fails with
+# "No known Etherscan API URL for chain 50". Verify with `--verifier custom`
+# and this URL, which already includes ?chainid=50.
+# NOTE: coment this line on deployment and uncomment on verification
+xdc = { key = "${ETHERSCAN_API_KEY}", chain = 50, url = "https://api.etherscan.io/v2/api?chainid=50" }
+# Literal URL: an unset ${VERIFIER_URL_MANTLE} makes Foundry abort etherscan
+# key lookup for every later chain, including XDC (chain 50).
+mantle = { key = "${ETHERSCAN_API_KEY}", chain = 5000, url = "https://api.etherscan.io/v2/api?chainid=5000" }
 # On deployment, we need to disable the below line, and on verification, enable it.
 megaeth = { key = "${ETHERSCAN_API_KEY}", chain = 4326, url = "https://api.etherscan.io/v2/api?chainid=4326" }
 # megaeth_scout = { key = "", chain = 4326, url = "${VERIFIER_URL_MEGAETH_SCOUT}", verifier = "blockscout" }

@@ -35,8 +35,8 @@ import {SiloFactory} from "silo-core/contracts/SiloFactory.sol";
 
     FOUNDRY_PROFILE=core \
         forge script silo-core/deploy/SiloFactoryDeploy.s.sol \
-        --verifier-url $VERIFIER_URL_ETHERSCAN_V2 \
-        --verifier etherscan \
+        --verifier-url $VERIFIER_URL_XDC \
+        --verifier custom \
         --chain 50 \
         --ffi --rpc-url $RPC_XDC \
         --etherscan-api-key $ETHERSCAN_API_KEY \

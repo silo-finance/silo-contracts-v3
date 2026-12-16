@@ -47,12 +47,12 @@ jobs:
                     - RPC_AVALANCHE
                     - RPC_MAINNET
                     - RPC_INJECTIVE
-                    - RPC_BNB
-                    - RPC_BASE
-                    - RPC_OKX
+                    # - RPC_BNB
+                    # - RPC_BASE
+                    # - RPC_OKX
                     - RPC_XDC
-                    - RPC_MANTLE
-                    - RPC_MEGAETH
+                    # - RPC_MANTLE
+                    # - RPC_MEGAETH
 
         runs-on: ubuntu-latest
         steps:

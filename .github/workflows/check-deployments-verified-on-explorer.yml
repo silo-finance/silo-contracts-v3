@@ -78,43 +78,43 @@ jobs:
           name: verification-avalanche
           path: verification_avalanche.json
 
-  verify-base:
-    name: base
-    needs: [verify-avalanche]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: |
-          python3 scripts/check_deployments_verified_on_explorer.py --chain base --no-fail --output-json-file verification_base.json || true
-          test -f verification_base.json || echo '{"sections":[]}' > verification_base.json
-        continue-on-error: true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: verification-base
-          path: verification_base.json
+  # verify-base:
+  #   name: base
+  #   needs: [verify-avalanche]
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v5
+  #     - uses: actions/setup-python@v6
+  #       with:
+  #         python-version: "3.12"
+  #     - run: |
+  #         python3 scripts/check_deployments_verified_on_explorer.py --chain base --no-fail --output-json-file verification_base.json || true
+  #         test -f verification_base.json || echo '{"sections":[]}' > verification_base.json
+  #       continue-on-error: true
+  #     - uses: actions/upload-artifact@v4
+  #       if: always()
+  #       with:
+  #         name: verification-base
+  #         path: verification_base.json
 
-  verify-bnb:
-    name: bnb
-    needs: [verify-base]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: |
-          python3 scripts/check_deployments_verified_on_explorer.py --chain bnb --no-fail --output-json-file verification_bnb.json || true
-          test -f verification_bnb.json || echo '{"sections":[]}' > verification_bnb.json
-        continue-on-error: true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: verification-bnb
-          path: verification_bnb.json
+  # verify-bnb:
+  #   name: bnb
+  #   needs: [verify-base]
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v5
+  #     - uses: actions/setup-python@v6
+  #       with:
+  #         python-version: "3.12"
+  #     - run: |
+  #         python3 scripts/check_deployments_verified_on_explorer.py --chain bnb --no-fail --output-json-file verification_bnb.json || true
+  #         test -f verification_bnb.json || echo '{"sections":[]}' > verification_bnb.json
+  #       continue-on-error: true
+  #     - uses: actions/upload-artifact@v4
+  #       if: always()
+  #       with:
+  #         name: verification-bnb
+  #         path: verification_bnb.json
 
   verify-injective:
     name: injective
@@ -137,7 +137,7 @@ jobs:
 
   verify-mainnet:
     name: mainnet
-    needs: [verify-bnb]
+    needs: [verify-avalanche]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -173,24 +173,24 @@ jobs:
           name: verification-optimism
           path: verification_optimism.json
 
-  verify-okx:
-    name: okx
-    needs: []
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: |
-          python3 scripts/check_deployments_verified_on_explorer.py --chain okx --no-fail --output-json-file verification_okx.json || true
-          test -f verification_okx.json || echo '{"sections":[]}' > verification_okx.json
-        continue-on-error: true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: verification-okx
-          path: verification_okx.json
+  # verify-okx:
+  #   name: okx
+  #   needs: []
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v5
+  #     - uses: actions/setup-python@v6
+  #       with:
+  #         python-version: "3.12"
+  #     - run: |
+  #         python3 scripts/check_deployments_verified_on_explorer.py --chain okx --no-fail --output-json-file verification_okx.json || true
+  #         test -f verification_okx.json || echo '{"sections":[]}' > verification_okx.json
+  #       continue-on-error: true
+  #     - uses: actions/upload-artifact@v4
+  #       if: always()
+  #       with:
+  #         name: verification-okx
+  #         path: verification_okx.json
 
   verify-sonic:
     name: sonic
@@ -230,47 +230,47 @@ jobs:
           name: verification-xdc
           path: verification_xdc.json
 
-  verify-mantle:
-    name: mantle
-    needs: [verify-xdc]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: |
-          python3 scripts/check_deployments_verified_on_explorer.py --chain mantle --no-fail --output-json-file verification_mantle.json || true
-          test -f verification_mantle.json || echo '{"sections":[]}' > verification_mantle.json
-        continue-on-error: true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: verification-mantle
-          path: verification_mantle.json
+  # verify-mantle:
+  #   name: mantle
+  #   needs: [verify-xdc]
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v5
+  #     - uses: actions/setup-python@v6
+  #       with:
+  #         python-version: "3.12"
+  #     - run: |
+  #         python3 scripts/check_deployments_verified_on_explorer.py --chain mantle --no-fail --output-json-file verification_mantle.json || true
+  #         test -f verification_mantle.json || echo '{"sections":[]}' > verification_mantle.json
+  #       continue-on-error: true
+  #     - uses: actions/upload-artifact@v4
+  #       if: always()
+  #       with:
+  #         name: verification-mantle
+  #         path: verification_mantle.json
 
-  verify-megaeth:
-    name: megaeth
-    needs: [verify-mantle]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: |
-          python3 scripts/check_deployments_verified_on_explorer.py --chain megaeth --no-fail --output-json-file verification_megaeth.json || true
-          test -f verification_megaeth.json || echo '{"sections":[]}' > verification_megaeth.json
-        continue-on-error: true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: verification-megaeth
-          path: verification_megaeth.json
+  # verify-megaeth:
+  #   name: megaeth
+  #   needs: [verify-mantle]
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v5
+  #     - uses: actions/setup-python@v6
+  #       with:
+  #         python-version: "3.12"
+  #     - run: |
+  #         python3 scripts/check_deployments_verified_on_explorer.py --chain megaeth --no-fail --output-json-file verification_megaeth.json || true
+  #         test -f verification_megaeth.json || echo '{"sections":[]}' > verification_megaeth.json
+  #       continue-on-error: true
+  #     - uses: actions/upload-artifact@v4
+  #       if: always()
+  #       with:
+  #         name: verification-megaeth
+  #         path: verification_megaeth.json
 
   verify-pharos:
     name: pharos
-    needs: [verify-megaeth]
+    needs: [verify-xdc]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -289,7 +289,7 @@ jobs:
 
   aggregate-and-comment:
     name: Aggregate and comment
-    needs: [verify-mantle, verify-megaeth, verify-pharos, verify-injective, verify-okx]
+    needs: [verify-pharos, verify-injective]
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:

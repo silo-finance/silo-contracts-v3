@@ -14,6 +14,11 @@ Immunefi bug bounty program is live, more details at https://immunefi.com/bug-bo
 ```shell
 # 1. Install Foundry v1.4.4
 # https://book.getfoundry.sh/getting-started/installation
+$ foundryup -i v1.4.4
+# Stay on v1.4.4. Newer Foundry misreads structs in JSON configs
+# (for example silo-core/deploy/input/irmConfigs/InterestRateModelConfigs.json),
+# so forge reverts. Do not bump Foundry to work around that.
+# Injective: custom fork, see MOREDOCS.md
 
 # 2. Clone repository
 $ git clone https://github.com/silo-finance/silo-contracts-v3.git
@@ -78,6 +83,24 @@ forge script silo-core/deploy/silo/SiloDeployWithDeployerOwner.s.sol \
 
 # 3. Silo is deployed on-chain. Address is saved to silo-core/deploy/silo/_siloDeployments.json. 
 # You can create a PR to merge config and deployed address to develop branch.
+```
+
+### Verify a contract on XDC
+
+XDCScan uses the Etherscan API v2 (`chainid=50`). Foundry 1.4.4 has no built-in Etherscan URL for chain 50, so `--verifier etherscan` fails. Use `--verifier custom` and a URL that already contains `?chainid=50`. `VERIFIER_URL_XDC` in `.env` must be `https://api.etherscan.io/v2/api?chainid=50`. In `foundry.toml`, every `[etherscan]` URL has to resolve. An unset variable (for example `VERIFIER_URL_MANTLE`) makes Foundry drop the API key and XDC verification returns `Missing/Invalid API Key`.
+
+```
+FOUNDRY_PROFILE=core \
+forge script silo-core/deploy/YourDeploy.s.sol:YourDeploy \
+--ffi --rpc-url $RPC_XDC \
+--verify \
+--legacy \
+--chain 50 \
+--verifier custom \
+--verifier-url $VERIFIER_URL_XDC \
+--etherscan-api-key $ETHERSCAN_API_KEY \
+--private-key $PRIVATE_KEY \
+--resume
 ```
 
 ### More docs

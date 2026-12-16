@@ -16,6 +16,7 @@ contract CommonDeploy is Deployer {
     string constant AGGREGATOR_1INCH = "1INCH";
     string constant AGGREGATOR_ODOS = "ODOS";
     string constant AGGREGATOR_ENSO = "ENSO";
+    string constant AGGREGATOR_LCX = "LCX";
     string constant AGGREGATOR_0X = "0x";
     string constant AGGREGATOR_LI_FI = "LI_FI";
 
@@ -51,7 +52,7 @@ contract CommonDeploy is Deployer {
         if (chainId == ChainsLib.XDC_APOTHEM_CHAIN_ID) return AddrLib.getAddress(AddrKey.TXDC);
         if (chainId == ChainsLib.MANTLE_CHAIN_ID) return AddrLib.getAddress(AddrKey.WMNT);
         if (chainId == ChainsLib.MEGAETH_CHAIN_ID) return AddrLib.getAddress(AddrKey.WETH);
-        if (chainId == ChainsLib.PHAROS_CHAIN_ID) return AddrLib.getAddress(AddrKey.WPHRS);
+        if (chainId == ChainsLib.PHAROS_CHAIN_ID) return AddrLib.getAddress(AddrKey.WPROS);
 
         revert(string.concat("can not find native token for ", ChainsLib.chainAlias()));
     }

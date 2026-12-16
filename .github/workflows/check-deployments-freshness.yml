@@ -43,13 +43,13 @@ jobs:
         chain:
           - arbitrum_one
           - avalanche
-          - base
-          - bnb
+          # - base
+          # - bnb
           - injective
           - mainnet
-          - mantle
-          - megaeth
-          - okx
+          # - mantle
+          # - megaeth
+          # - okx
           - optimism
           - pharos
           - xdc

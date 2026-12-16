@@ -26,8 +26,11 @@ import {CommonDeploy} from "./_CommonDeploy.sol";
         forge script silo-core/deploy/LiquidationHelperDeploy.s.sol:LiquidationHelperDeploy \
         --ffi --rpc-url $RPC_XDC \
         --verify \
-        --verifier blockscout \
+        --legacy \
+        --chain 50 \
+        --verifier custom \
         --verifier-url $VERIFIER_URL_XDC \
+        --etherscan-api-key $ETHERSCAN_API_KEY \
         --private-key $PRIVATE_KEY \
         --resume
 

@@ -85,6 +85,24 @@ forge script silo-core/deploy/silo/SiloDeployWithDeployerOwner.s.sol \
 # You can create a PR to merge config and deployed address to develop branch.
 ```
 
+### Verify a contract on XDC
+
+XDCScan uses the Etherscan API v2 (`chainid=50`). Foundry 1.4.4 has no built-in Etherscan URL for chain 50, so `--verifier etherscan` fails. Use `--verifier custom` and a URL that already contains `?chainid=50`. `VERIFIER_URL_XDC` in `.env` must be `https://api.etherscan.io/v2/api?chainid=50`. In `foundry.toml`, every `[etherscan]` URL has to resolve. An unset variable (for example `VERIFIER_URL_MANTLE`) makes Foundry drop the API key and XDC verification returns `Missing/Invalid API Key`.
+
+```
+FOUNDRY_PROFILE=core \
+forge script silo-core/deploy/YourDeploy.s.sol:YourDeploy \
+--ffi --rpc-url $RPC_XDC \
+--verify \
+--legacy \
+--chain 50 \
+--verifier custom \
+--verifier-url $VERIFIER_URL_XDC \
+--etherscan-api-key $ETHERSCAN_API_KEY \
+--private-key $PRIVATE_KEY \
+--resume
+```
+
 ### More docs
 Follow to [MOREDOCS.md](https://github.com/silo-finance/silo-contracts-v3/blob/develop/MOREDOCS.md) for more details about integration with Silo V3.
 

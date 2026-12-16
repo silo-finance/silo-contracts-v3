@@ -54,5 +54,5 @@ library AddrKey {
     string constant public TXDC = "TXDC";
     string constant public FXD = "FXD";
     string constant public WMNT = "WMNT";
-    string constant public WPHRS = "WPHRS";
+    string constant public WPROS = "WPROS";
 }

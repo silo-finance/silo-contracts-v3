@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "chainId": "42161",
-  "createdAt": 1797499720660,
+  "createdAt": 1797501207057,
   "meta": {
     "name": "Replace Helpers on Hooks - arbitrum_one",
     "description": "Replace liquidation helpers on Hooks for arbitrum_one\nHook owner (Safe): 0xe8e8041cb5e3158a0829a19e014ca1cf91098554\nTargets: 5\nTransactions: 45\n\nRevoke old helpers:\n- 0x1a7f0b5201e3fa97f0ef1146d8d7be8ad7c3860f\n- 0x2ab8d934ffbe1653c9140778beda598ddac7f2e1\n- 0x56b9289dbe2a036e41c2c66b1b0d0346a54a59e2\n- 0xe78e99b5674ff8fed71529f98884ce5b9f897ebf\n\nGrant new helpers:\n- 0x23ffbf74f6b6f431987f441dc0c1155ece51b36b\n- 0x427e6ad05911e2568c609f510a125e74028f36dc\n- 0x51abc997d13dabc1d9701dc968b39b4e2a0fc36b\n- 0x5f2bafc68633c94978b6c27d66d2614773f2deea\n- 0xe7f4636c71436232f701c0b91bceb248acd2184c",

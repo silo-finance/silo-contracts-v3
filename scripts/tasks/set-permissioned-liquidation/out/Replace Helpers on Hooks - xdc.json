@@ -4,7 +4,7 @@
   "createdAt": 1797501247032,
   "meta": {
     "name": "Replace Helpers on Hooks - xdc",
-    "description": "Replace liquidation helpers on Hooks for xdc\nHook owner (Safe): 0xe8e8041cb5e3158a0829a19e014ca1cf91098554\nTargets: 5\nTransactions: 25\n\nRevoke old helpers:\n- 0x08a52ec31e0e981bbd64082224185e420d3f9849\n- 0xcedbca44a243ff5f67857aa242aaf039465e52ab\n\nGrant new helpers:\n- 0x930013429685d17e84ddc47b96e311dd73032b51\n- 0xefd889cc63ddc71306e73fa0d0040160799e6075\n- 0xf2f86a9a3474cefee2d4ddb25c6b517f7dc85392",
+    "description": "Market updates: 3002 (hook update), 3003 (hook update), 3004 (hook update), 3007 (hook update), 3008 (hook update).",
     "txBuilderVersion": "1.17.0",
     "createdFromSafeAddress": "0xe8e8041cb5e3158a0829a19e014ca1cf91098554",
     "createdFromOwnerAddress": "",

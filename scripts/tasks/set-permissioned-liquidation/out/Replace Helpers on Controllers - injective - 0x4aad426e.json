@@ -4,7 +4,7 @@
   "createdAt": 1797501216235,
   "meta": {
     "name": "Replace Helpers on Controllers - injective",
-    "description": "Replace liquidation helpers on Controllers for injective\nHook owner (Safe): 0x4aad26aa8d831efa3b9cba1167fd8b0d53d9426e\nTargets: 2\nTransactions: 4\n\nRevoke old helpers:\n- 0x1157de9f428231dda3c3ab282f02259178fbf779\n\nGrant new helpers:\n- 0x00834bde628ae7d6d67dcbdf5fbe1fa424c7215c",
+    "description": "Market updates: 3003 (gauge update).",
     "txBuilderVersion": "1.17.0",
     "createdFromSafeAddress": "0x4aad26aa8d831efa3b9cba1167fd8b0d53d9426e",
     "createdFromOwnerAddress": "",

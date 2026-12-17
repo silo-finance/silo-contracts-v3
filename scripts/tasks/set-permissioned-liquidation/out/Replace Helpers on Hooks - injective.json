@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "chainId": "1776",
-  "createdAt": 1797440233294,
+  "createdAt": 1797499736210,
   "meta": {
     "name": "Replace Helpers on Hooks - injective",
     "description": "Replace liquidation helpers on Hooks for injective\nHook owner (Safe): 0x4aad26aa8d831efa3b9cba1167fd8b0d53d9426e\nTargets: 1\nTransactions: 2\n\nRevoke old helpers:\n- 0x1157de9f428231dda3c3ab282f02259178fbf779\n\nGrant new helpers:\n- 0x00834bde628ae7d6d67dcbdf5fbe1fa424c7215c",

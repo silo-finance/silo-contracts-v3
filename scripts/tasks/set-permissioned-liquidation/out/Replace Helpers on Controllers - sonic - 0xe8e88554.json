@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "chainId": "146",
-  "createdAt": 1797440394951,
+  "createdAt": 1797499794263,
   "meta": {
     "name": "Replace Helpers on Controllers - sonic",
     "description": "Replace liquidation helpers on Controllers for sonic\nHook owner (Safe): 0xe8e8041cb5e3158a0829a19e014ca1cf91098554\nTargets: 2\nTransactions: 18\n\nRevoke old helpers:\n- 0x0094c5d6b460a2efff23420db097921bcc2b2a2c\n- 0x08a52ec31e0e981bbd64082224185e420d3f9849\n- 0xb49329bf1d95d51681f4e4f644eb37f58e398abd\n- 0xccd487e01e9df6932f656b53668f58005f604417\n\nGrant new helpers:\n- 0x2273c8e52283966c05a6cd955511a372bec7eded\n- 0x930013429685d17e84ddc47b96e311dd73032b51\n- 0xde67a8bbd0b3118b21ede247588444af374450cf\n- 0xefd889cc63ddc71306e73fa0d0040160799e6075\n- 0xf2f86a9a3474cefee2d4ddb25c6b517f7dc85392",

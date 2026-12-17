@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "chainId": "1776",
-  "createdAt": 1797440233295,
+  "createdAt": 1797499736210,
   "meta": {
     "name": "Replace Helpers on Controllers - injective",
     "description": "Replace liquidation helpers on Controllers for injective\nHook owner (Safe): 0xaad2f138eb20fb60c34ac70624339ccbac2320fa\nTargets: 2\nTransactions: 2\n\nRevoke old helpers:\n- 0x1157de9f428231dda3c3ab282f02259178fbf779\n\nGrant new helpers:\n- 0x00834bde628ae7d6d67dcbdf5fbe1fa424c7215c",

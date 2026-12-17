@@ -1,10 +1,10 @@
 {
   "version": "1.0",
   "chainId": "1672",
-  "createdAt": 1797440391569,
+  "createdAt": 1797499790584,
   "meta": {
     "name": "Replace Helpers on Hooks - pharos",
-    "description": "Replace liquidation helpers on Hooks for pharos\nHook owner (Safe): 0xe8e8041cb5e3158a0829a19e014ca1cf91098554\nTargets: 4\nTransactions: 4\n\nRevoke old helpers:\n\nGrant new helpers:\n- 0xeb3c9fce37a355df8f4a01cdafa75b370607a21f",
+    "description": "Replace liquidation helpers on Hooks for pharos\nHook owner (Safe): 0xe8e8041cb5e3158a0829a19e014ca1cf91098554\nTargets: 2\nTransactions: 2\n\nRevoke old helpers:\n\nGrant new helpers:\n- 0xeb3c9fce37a355df8f4a01cdafa75b370607a21f",
     "txBuilderVersion": "1.17.0",
     "createdFromSafeAddress": "0xe8e8041cb5e3158a0829a19e014ca1cf91098554",
     "createdFromOwnerAddress": "",
@@ -13,60 +13,6 @@
   "transactions": [
     {
       "to": "0x0bb750be167d47594ba4169fdc40609d24136e7e",
-      "value": "0",
-      "data": null,
-      "contractMethod": {
-        "inputs": [
-          {
-            "internalType": "bytes32",
-            "name": "role",
-            "type": "bytes32"
-          },
-          {
-            "internalType": "address",
-            "name": "account",
-            "type": "address"
-          }
-        ],
-        "outputs": [],
-        "stateMutability": "nonpayable",
-        "type": "function",
-        "name": "grantRole"
-      },
-      "contractInputsValues": {
-        "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0xeb3c9fce37a355df8f4a01cdafa75b370607a21f"
-      }
-    },
-    {
-      "to": "0x3e63bbb75de943f9cf3e495097cec2a5c4e3d328",
-      "value": "0",
-      "data": null,
-      "contractMethod": {
-        "inputs": [
-          {
-            "internalType": "bytes32",
-            "name": "role",
-            "type": "bytes32"
-          },
-          {
-            "internalType": "address",
-            "name": "account",
-            "type": "address"
-          }
-        ],
-        "outputs": [],
-        "stateMutability": "nonpayable",
-        "type": "function",
-        "name": "grantRole"
-      },
-      "contractInputsValues": {
-        "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0xeb3c9fce37a355df8f4a01cdafa75b370607a21f"
-      }
-    },
-    {
-      "to": "0x6dc2d8a5775a3f1a6edf65d8ee8f87a074fc4963",
       "value": "0",
       "data": null,
       "contractMethod": {

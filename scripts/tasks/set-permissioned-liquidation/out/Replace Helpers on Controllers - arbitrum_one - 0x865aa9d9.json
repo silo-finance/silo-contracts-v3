@@ -4,7 +4,7 @@
   "createdAt": 1797501207058,
   "meta": {
     "name": "Replace Helpers on Controllers - arbitrum_one",
-    "description": "Market updates: 160 (gauge update), 162 (gauge update).",
+    "description": "[Arbitrum] Market updates: 160 (gauge update), 162 (gauge update).",
     "txBuilderVersion": "1.17.0",
     "createdFromSafeAddress": "0x865a1da42d512d8854c7b0599c962f67f5a5a9d9",
     "createdFromOwnerAddress": "",

@@ -177,7 +177,11 @@ contract SetGaugeBatchReplayTest is Test {
         }
 
         if (t == TYPE_BOOL) {
-            return json.readBool(valuePath) ? bytes32(uint256(1)) : bytes32(0);
+            // Safe Transaction Builder stores every input as a string.
+            string memory raw = json.readString(valuePath);
+            if (_keccakString(raw) == _keccakString("true")) return bytes32(uint256(1));
+            if (_keccakString(raw) == _keccakString("false")) return bytes32(0);
+            revert UnsupportedInputType(raw);
         }
 
         if (t == TYPE_BYTES32) {

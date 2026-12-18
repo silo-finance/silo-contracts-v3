@@ -1,0 +1,111 @@
+{
+  "version": "1.0",
+  "chainId": "1776",
+  "createdAt": 1797501216235,
+  "meta": {
+    "name": "Replace Helpers on Controllers - injective",
+    "description": "[Injective] Market updates: 3003 (gauge update).",
+    "txBuilderVersion": "1.17.0",
+    "createdFromSafeAddress": "0x4aad26aa8d831efa3b9cba1167fd8b0d53d9426e",
+    "createdFromOwnerAddress": "",
+    "checksum": ""
+  },
+  "transactions": [
+    {
+      "to": "0xde3258fe657bd2bf5c4ece822293c10c443c7c8c",
+      "value": "0",
+      "data": null,
+      "contractMethod": {
+        "inputs": [
+          {
+            "internalType": "bool",
+            "name": "_enabled",
+            "type": "bool"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "setEnabled"
+      },
+      "contractInputsValues": {
+        "_enabled": "false"
+      }
+    },
+    {
+      "to": "0xde3258fe657bd2bf5c4ece822293c10c443c7c8c",
+      "value": "0",
+      "data": null,
+      "contractMethod": {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "revokeRole"
+      },
+      "contractInputsValues": {
+        "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
+        "account": "0x1157de9f428231dda3c3ab282f02259178fbf779"
+      }
+    },
+    {
+      "to": "0xf38232c38e18e96af2eaf574fd7054bb098c0fb6",
+      "value": "0",
+      "data": null,
+      "contractMethod": {
+        "inputs": [
+          {
+            "internalType": "bool",
+            "name": "_enabled",
+            "type": "bool"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "setEnabled"
+      },
+      "contractInputsValues": {
+        "_enabled": "false"
+      }
+    },
+    {
+      "to": "0xf38232c38e18e96af2eaf574fd7054bb098c0fb6",
+      "value": "0",
+      "data": null,
+      "contractMethod": {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "revokeRole"
+      },
+      "contractInputsValues": {
+        "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
+        "account": "0x1157de9f428231dda3c3ab282f02259178fbf779"
+      }
+    }
+  ]
+}

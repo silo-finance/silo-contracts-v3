@@ -1,45 +1,39 @@
 {
   "version": "1.0",
-  "chainId": "42161",
-  "createdAt": 1778574029282,
+  "chainId": "146",
+  "createdAt": 1797501241990,
   "meta": {
-    "name": "White List for Current Markets - arbitrum_one",
-    "description": "Whitelist for current markets on arbitrum_one\nHook owner (Safe): 0xaad2f138eb20fb60c34ac70624339ccbac2320fa\nHooks in batch: 2\nWhitelisted addresses per hook: 4\nTotal transactions: 8\n\nAddresses:\n- 0x1a7f0b5201e3fa97f0ef1146d8d7be8ad7c3860f\n- 0x2ab8d934ffbe1653c9140778beda598ddac7f2e1\n- 0x56b9289dbe2a036e41c2c66b1b0d0346a54a59e2\n- 0xe78e99b5674ff8fed71529f98884ce5b9f897ebf",
+    "name": "Replace Helpers on Controllers - sonic",
+    "description": "[Sonic] Market updates: 3001 (gauge update).",
     "txBuilderVersion": "1.17.0",
-    "createdFromSafeAddress": "0xaad2f138eb20fb60c34ac70624339ccbac2320fa",
+    "createdFromSafeAddress": "0xe8e8041cb5e3158a0829a19e014ca1cf91098554",
     "createdFromOwnerAddress": "",
     "checksum": ""
   },
   "transactions": [
     {
-      "to": "0x2174557e5ed2e8256284a5df42a91b21db6313a9",
+      "to": "0x03058027fd20dbf4ebf04ecdd63683b32542cbf4",
       "value": "0",
       "data": null,
       "contractMethod": {
         "inputs": [
           {
-            "internalType": "bytes32",
-            "name": "role",
-            "type": "bytes32"
-          },
-          {
-            "internalType": "address",
-            "name": "account",
-            "type": "address"
+            "internalType": "bool",
+            "name": "_enabled",
+            "type": "bool"
           }
         ],
-        "name": "grantRole",
         "outputs": [],
         "stateMutability": "nonpayable",
-        "type": "function"
+        "type": "function",
+        "name": "setEnabled"
       },
       "contractInputsValues": {
-        "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0x1a7f0b5201e3fa97f0ef1146d8d7be8ad7c3860f"
+        "_enabled": "false"
       }
     },
     {
-      "to": "0x2174557e5ed2e8256284a5df42a91b21db6313a9",
+      "to": "0x03058027fd20dbf4ebf04ecdd63683b32542cbf4",
       "value": "0",
       "data": null,
       "contractMethod": {
@@ -55,18 +49,18 @@
             "type": "address"
           }
         ],
-        "name": "grantRole",
         "outputs": [],
         "stateMutability": "nonpayable",
-        "type": "function"
+        "type": "function",
+        "name": "revokeRole"
       },
       "contractInputsValues": {
         "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0x2ab8d934ffbe1653c9140778beda598ddac7f2e1"
+        "account": "0x0094c5d6b460a2efff23420db097921bcc2b2a2c"
       }
     },
     {
-      "to": "0x2174557e5ed2e8256284a5df42a91b21db6313a9",
+      "to": "0x03058027fd20dbf4ebf04ecdd63683b32542cbf4",
       "value": "0",
       "data": null,
       "contractMethod": {
@@ -82,18 +76,18 @@
             "type": "address"
           }
         ],
-        "name": "grantRole",
         "outputs": [],
         "stateMutability": "nonpayable",
-        "type": "function"
+        "type": "function",
+        "name": "revokeRole"
       },
       "contractInputsValues": {
         "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0x56b9289dbe2a036e41c2c66b1b0d0346a54a59e2"
+        "account": "0x08a52ec31e0e981bbd64082224185e420d3f9849"
       }
     },
     {
-      "to": "0x2174557e5ed2e8256284a5df42a91b21db6313a9",
+      "to": "0x03058027fd20dbf4ebf04ecdd63683b32542cbf4",
       "value": "0",
       "data": null,
       "contractMethod": {
@@ -109,18 +103,18 @@
             "type": "address"
           }
         ],
-        "name": "grantRole",
         "outputs": [],
         "stateMutability": "nonpayable",
-        "type": "function"
+        "type": "function",
+        "name": "revokeRole"
       },
       "contractInputsValues": {
         "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0xe78e99b5674ff8fed71529f98884ce5b9f897ebf"
+        "account": "0xb49329bf1d95d51681f4e4f644eb37f58e398abd"
       }
     },
     {
-      "to": "0x97dc5ea7a2d98599534655535e101e2f35bbcd69",
+      "to": "0x03058027fd20dbf4ebf04ecdd63683b32542cbf4",
       "value": "0",
       "data": null,
       "contractMethod": {
@@ -136,45 +130,39 @@
             "type": "address"
           }
         ],
-        "name": "grantRole",
         "outputs": [],
         "stateMutability": "nonpayable",
-        "type": "function"
+        "type": "function",
+        "name": "revokeRole"
       },
       "contractInputsValues": {
         "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0x1a7f0b5201e3fa97f0ef1146d8d7be8ad7c3860f"
+        "account": "0xccd487e01e9df6932f656b53668f58005f604417"
       }
     },
     {
-      "to": "0x97dc5ea7a2d98599534655535e101e2f35bbcd69",
+      "to": "0xef16752586932ef195d0e0921e352dae9b095a98",
       "value": "0",
       "data": null,
       "contractMethod": {
         "inputs": [
           {
-            "internalType": "bytes32",
-            "name": "role",
-            "type": "bytes32"
-          },
-          {
-            "internalType": "address",
-            "name": "account",
-            "type": "address"
+            "internalType": "bool",
+            "name": "_enabled",
+            "type": "bool"
           }
         ],
-        "name": "grantRole",
         "outputs": [],
         "stateMutability": "nonpayable",
-        "type": "function"
+        "type": "function",
+        "name": "setEnabled"
       },
       "contractInputsValues": {
-        "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0x2ab8d934ffbe1653c9140778beda598ddac7f2e1"
+        "_enabled": "false"
       }
     },
     {
-      "to": "0x97dc5ea7a2d98599534655535e101e2f35bbcd69",
+      "to": "0xef16752586932ef195d0e0921e352dae9b095a98",
       "value": "0",
       "data": null,
       "contractMethod": {
@@ -190,18 +178,18 @@
             "type": "address"
           }
         ],
-        "name": "grantRole",
         "outputs": [],
         "stateMutability": "nonpayable",
-        "type": "function"
+        "type": "function",
+        "name": "revokeRole"
       },
       "contractInputsValues": {
         "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0x56b9289dbe2a036e41c2c66b1b0d0346a54a59e2"
+        "account": "0x0094c5d6b460a2efff23420db097921bcc2b2a2c"
       }
     },
     {
-      "to": "0x97dc5ea7a2d98599534655535e101e2f35bbcd69",
+      "to": "0xef16752586932ef195d0e0921e352dae9b095a98",
       "value": "0",
       "data": null,
       "contractMethod": {
@@ -217,14 +205,68 @@
             "type": "address"
           }
         ],
-        "name": "grantRole",
         "outputs": [],
         "stateMutability": "nonpayable",
-        "type": "function"
+        "type": "function",
+        "name": "revokeRole"
       },
       "contractInputsValues": {
         "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
-        "account": "0xe78e99b5674ff8fed71529f98884ce5b9f897ebf"
+        "account": "0x08a52ec31e0e981bbd64082224185e420d3f9849"
+      }
+    },
+    {
+      "to": "0xef16752586932ef195d0e0921e352dae9b095a98",
+      "value": "0",
+      "data": null,
+      "contractMethod": {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "revokeRole"
+      },
+      "contractInputsValues": {
+        "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
+        "account": "0xb49329bf1d95d51681f4e4f644eb37f58e398abd"
+      }
+    },
+    {
+      "to": "0xef16752586932ef195d0e0921e352dae9b095a98",
+      "value": "0",
+      "data": null,
+      "contractMethod": {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "revokeRole"
+      },
+      "contractInputsValues": {
+        "role": "0xd5dc6b389d0dd5687ab5bd9338f760ebeaff2d2852a93a9a9ebaebbfefc763ac",
+        "account": "0xccd487e01e9df6932f656b53668f58005f604417"
       }
     }
   ]

@@ -31,13 +31,17 @@ pragma solidity ^0.8.20;
 /// That said, choosing rounding policy is arbitrary decision and our decision is to use default rounding down.
 library OracleNormalization {
     error Overflow();
-    /// @dev Reverted when `baseDecimals + priceDecimals` is too large, supported range is 0-36.
+    /// @dev Reverted when `baseDecimals + priceDecimals` is above 54 (`18 + 36`).
+    /// At `priceDecimals == 36` the raw price must still fit in `uint128`, so the maximum quotable
+    /// value is `type(uint128).max / 1e36` ≈ 340. Above that, `quote` reverts.
     error NormalizationScaleTooLarge();
 
     /// @notice Derives `normalizePrice` divider/multiplier from base-token decimals and raw price decimals 
     /// so the quote uses 18 decimals.
-    /// @param _baseDecimals ERC20 decimals of the base token (≤ 18 enforced by caller).
+    /// @param _baseDecimals ERC20 decimals of the base token.
     /// @param _priceDecimals decimals of the uint256 returned by the external price method.
+    /// `baseDecimals + priceDecimals` must be <= 54. At 36 price decimals the maximum quotable
+    /// value is ≈ 340 (`uint128.max / 1e36`).
     /// @return normalizationDivider used when `_normalizationMultiplier == 0` (divide path).
     /// @return normalizationMultiplier used when non-zero (multiply path); both are never non-zero at once.
     function calculateNormalizationData(uint8 _baseDecimals, uint8 _priceDecimals)
@@ -46,7 +50,11 @@ library OracleNormalization {
         returns (uint256 normalizationDivider, uint256 normalizationMultiplier)
     {
         uint256 sum = uint256(_baseDecimals) + uint256(_priceDecimals);
-        require(sum <= 36, NormalizationScaleTooLarge());
+        // `18 + 36 = 54`. Divider is then `10 ** 36`, which fits in uint256
+        // (`10 ** 77` is the largest power of ten that does).
+        // `normalizePrice` multiplies two uint128 values. `(2^128 - 1)^2 < 2^256`, so that
+        // product cannot overflow. A larger divider only shrinks the quotient.
+        require(sum <= 54, NormalizationScaleTooLarge());
 
         if (sum > 18) {
             normalizationDivider = 10 ** (sum - 18);

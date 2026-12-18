@@ -415,6 +415,7 @@ interface IErrors {
     error PriceAboveUpperBound();
     error PriceAlreadySet();
     error PriceBelowLowerBound();
+    error PriceDecimalsAbove36();
     error PriceNotChanged();
     error ProtectedProtection();
     error ProxyDeniedAdminAccess();

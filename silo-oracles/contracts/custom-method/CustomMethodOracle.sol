@@ -69,7 +69,7 @@ contract CustomMethodOracle is ICustomMethodOracle, ISiloOracle, Initializable, 
     /// @inheritdoc IVersioned
     // solhint-disable-next-line func-name-mixedcase
     function VERSION() external pure virtual override returns (string memory v) {
-        v = "CustomMethodOracle 4.5.0";
+        v = "CustomMethodOracle 4.31.0";
     }
 
     /// @inheritdoc ISiloOracle

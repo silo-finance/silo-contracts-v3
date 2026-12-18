@@ -1,6 +1,6 @@
 # Liquidation Helper verification
 
-Resume verification commands for when [scripts/deploy_liquidation_helpers.sh](deploy_liquidation_helpers.sh) sent the transaction and `--verify` failed.
+Resume verification commands for when [scripts/deployments/deploy_liquidation_helpers.sh](deploy_liquidation_helpers.sh) sent the transaction and `--verify` failed.
 
 Run from the repository root with `.env` loaded:
 

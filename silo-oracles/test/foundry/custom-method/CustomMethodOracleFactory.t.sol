@@ -162,7 +162,7 @@ contract CustomMethodOracleFactoryTest is Test {
     function test_CustomMethodOracle_VERSION() public {
         ICustomMethodOracle.DeploymentConfig memory cfg = _cfg("readUint");
         ICustomMethodOracle oracle = factory.create(cfg, keccak256("v"));
-        assertEq(IVersioned(address(oracle)).VERSION(), "CustomMethodOracle 4.5.0");
+        assertEq(IVersioned(address(oracle)).VERSION(), "CustomMethodOracle 4.31.0");
     }
 
     function test_CustomMethodOracle_setMethodSignature() public {

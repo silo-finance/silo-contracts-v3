@@ -86,6 +86,47 @@ contract CustomMethodOracleFactoryTest is Test {
         factory.create(cfg, keccak256("too-many-decimals"));
     }
 
+    function test_CustomMethodOracle_PriceDecimalsAbove36() public {
+        ICustomMethodOracle.DeploymentConfig memory cfg = _cfg("readUint");
+        cfg.priceDecimals = 37;
+
+        vm.expectRevert(ICustomMethodOracle.PriceDecimalsAbove36.selector);
+        factory.create({_config: cfg, _externalSalt: keccak256("price-decimals-37")});
+    }
+
+    function test_CustomMethodOracle_quote_priceDecimals36() public {
+        MintableToken base18 = new MintableToken(18);
+        uint256 rawPrice = 1.018386995882553369e36;
+        MockFeed priceFeed = new MockFeed(rawPrice);
+
+        ICustomMethodOracle.DeploymentConfig memory cfg = _cfgWithTarget("readUint", address(priceFeed));
+        cfg.baseToken = IERC20Metadata(address(base18));
+        cfg.priceDecimals = 36;
+
+        ICustomMethodOracle oracle = factory.create({_config: cfg, _externalSalt: keccak256("price-36")});
+
+        uint256 quoted = ISiloOracle(address(oracle)).quote({_baseAmount: 1e18, _baseToken: address(base18)});
+        assertEq(quoted, 1.018386995882553369e18, "1 base token at a 36-decimal rate of ~1.018");
+    }
+
+    function test_CustomMethodOracle_quote_uint128Max_priceDecimals36_doesNotOverflow() public {
+        MintableToken base18 = new MintableToken(18);
+        uint256 rawPrice = type(uint128).max;
+        MockFeed priceFeed = new MockFeed(rawPrice);
+
+        ICustomMethodOracle.DeploymentConfig memory cfg = _cfgWithTarget("readUint", address(priceFeed));
+        cfg.baseToken = IERC20Metadata(address(base18));
+        cfg.priceDecimals = 36;
+
+        ICustomMethodOracle oracle = factory.create({_config: cfg, _externalSalt: keccak256("uint128-max")});
+
+        uint256 quoted = ISiloOracle(address(oracle)).quote({
+            _baseAmount: type(uint128).max,
+            _baseToken: address(base18)
+        });
+        assertEq(quoted, uint256(type(uint128).max) * uint256(type(uint128).max) / 1e36, "product / 1e36");
+    }
+
     /*
     FOUNDRY_PROFILE=oracles forge test -vv --ffi --mt test_CustomMethodOracle_StaticCallFailed
     */

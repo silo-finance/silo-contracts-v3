@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+## [4.32.0] - 2026-12-21
+### Markets
+- silo-market: stPROS / WPROS on Pharos
+
 ## [4.31.1] - 2026-12-21
 ### Updated
 - update `LIQUIDATION_BOT` address

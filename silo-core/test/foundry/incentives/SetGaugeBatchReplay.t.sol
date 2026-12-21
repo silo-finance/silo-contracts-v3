@@ -3,6 +3,7 @@ pragma solidity ^0.8.28;
 
 import {Test} from "forge-std/Test.sol";
 import {stdJson} from "forge-std/StdJson.sol";
+import {Vm} from "forge-std/Vm.sol";
 
 /*
 How to use:
@@ -57,6 +58,74 @@ contract SetGaugeBatchReplayTest is Test {
         vm.stopPrank();
     }
 
+    /// @dev Replays every `Replace Helpers on *.json` on a fresh fork of that file's chain.
+    function test_skip_replayReplaceHelperBatches() external {
+        string memory dir = "scripts/tasks/set-permissioned-liquidation/out";
+        Vm.DirEntry[] memory entries = vm.readDir(dir);
+        uint256 replayed;
+
+        for (uint256 i = 0; i < entries.length; i++) {
+            if (entries[i].isDir) continue;
+            if (!_isReplaceHelpersFile(entries[i].path)) continue;
+
+            // forge-lint: disable-next-line(unsafe-cheatcode)
+            string memory json = vm.readFile(entries[i].path);
+            if (!json.keyExists(".transactions[0]")) continue;
+
+            uint256 chainId = vm.parseUint(json.readString(".chainId"));
+            vm.createSelectFork(_rpcForChain(chainId));
+            _replayBatch(json);
+            replayed++;
+        }
+
+        require(replayed != 0, "no Replace Helpers batches");
+    }
+
+    function _replayBatch(string memory json) internal {
+        address owner = json.readAddress(".meta.createdFromSafeAddress");
+        uint256 txCount = _transactionsCount({json: json});
+
+        vm.startPrank(owner);
+        for (uint256 i = 0; i < txCount; i++) {
+            string memory txPath = _txPath({index: i});
+            address target = json.readAddress(string.concat(txPath, ".to"));
+            bytes memory callData = _buildCallData({json: json, txPath: txPath});
+
+            (bool ok, bytes memory revertData) = target.call(callData);
+            if (!ok) revert BatchTxFailed({index: i, target: target, revertData: revertData});
+        }
+        vm.stopPrank();
+    }
+
+    function _rpcForChain(uint256 chainId) internal view returns (string memory) {
+        if (chainId == 1) return vm.envString("RPC_MAINNET");
+        if (chainId == 50) return vm.envString("RPC_XDC");
+        if (chainId == 146) return vm.envString("RPC_SONIC");
+        if (chainId == 1672) return vm.envString("RPC_PHAROS");
+        if (chainId == 1776) return vm.envString("RPC_INJECTIVE");
+        if (chainId == 42161) return vm.envString("RPC_ARBITRUM");
+        if (chainId == 43114) return vm.envString("RPC_AVALANCHE");
+        revert(string.concat("no rpc for chain ", vm.toString(chainId)));
+    }
+
+    function _isReplaceHelpersFile(string memory path) internal pure returns (bool) {
+        bytes memory haystack = bytes(path);
+        bytes memory needle = bytes("Replace Helpers on ");
+        if (haystack.length < needle.length) return false;
+
+        for (uint256 i = 0; i <= haystack.length - needle.length; i++) {
+            bool matches = true;
+            for (uint256 j = 0; j < needle.length; j++) {
+                if (haystack[i + j] != needle[j]) {
+                    matches = false;
+                    break;
+                }
+            }
+            if (matches) return true;
+        }
+        return false;
+    }
+
     function _transactionsCount(string memory json) internal view returns (uint256 count) {
         while (json.keyExists(_txPath({index: count}))) {
             count++;
@@ -108,7 +177,11 @@ contract SetGaugeBatchReplayTest is Test {
         }
 
         if (t == TYPE_BOOL) {
-            return json.readBool(valuePath) ? bytes32(uint256(1)) : bytes32(0);
+            // Safe Transaction Builder stores every input as a string.
+            string memory raw = json.readString(valuePath);
+            if (_keccakString(raw) == _keccakString("true")) return bytes32(uint256(1));
+            if (_keccakString(raw) == _keccakString("false")) return bytes32(0);
+            revert UnsupportedInputType(raw);
         }
 
         if (t == TYPE_BYTES32) {
